@@ -6,6 +6,17 @@
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ .Description | default site.Params.description }}">
   <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}">
+  <meta property="og:description" content="{{ .Description | default site.Params.description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary">
+  {{ if .IsPage }}
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":{{ .Title | jsonify }},"description":{{ (.Description | default site.Params.description) | jsonify }},"datePublished":{{ .Date.Format "2006-01-02" | jsonify }},"mainEntityOfPage":{{ .Permalink | jsonify }},"inLanguage":"ru-RU"}
+  </script>
+  {{ end }}
   <style>
     :root { color-scheme: light dark; }
     body { max-width: 760px; margin: 0 auto; padding: 32px 20px; font: 18px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; -webkit-font-smoothing: antialiased; }
