@@ -25,6 +25,8 @@ jobs:
           extended: true
       - id: pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
       - uses: actions/upload-pages-artifact@v3
         with:
