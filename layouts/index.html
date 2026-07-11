@@ -1,0 +1,8 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  <h2>Последние статьи</h2>
+  {{ range first 10 (where site.RegularPages "Section" "blog") }}
+    <article><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description }}</p></article>
+  {{ end }}
+{{ end }}

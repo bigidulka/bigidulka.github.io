@@ -1,0 +1,10 @@
+baseURL = "https://bigidulka.github.io/"
+languageCode = "ru-RU"
+title = "bigidulka"
+
+[params]
+  description = "Заметки о разработке, AI и автоматизации"
+
+[markup]
+  [markup.highlight]
+    noClasses = false
